@@ -4,6 +4,9 @@
 
 **A high-performance ART hooking framework for modern Android**
 
+改动内容：日志页顶栏新增垃圾桶按钮，点击弹确认框，确认后清空当前标签页（模块日志 / 详细日志）的全部历史分段并自动刷新；实现打通 UI → ViewModel → LogSource → AIDL clearLogs(boolean) → 守护进程 LogcatMonitor.clear()，先轮转新分段等旧 fd 关闭再删除旧文件，避免原生 reader 从 /proc/self/fd 把已删日志复活；中英文文案同步补齐。
+刷入方式：Magisk / KernelSU 模块直接覆盖安装 → 重启 → 模块卡片「操作」启动管理器即可。注意本次是本地密钥签名，若设备此前装过官方签名/其他自签的独立管理器 App（包名 org.matrix.vector.manager），需先卸载那个 App 再装；若一直用寄生模式则无需卸载，配置不会丢。首次从桌面打开可在首页点「查看系统状态」→「如何打开 Vector」→「安装为应用」，或直接创建桌面快捷方式 / 拨 *#*#832867#*#*。
+
 [![Build](https://img.shields.io/github/actions/workflow/status/JingMatrix/Vector/core.yml?branch=master&event=push&logo=github&label=Build)](https://github.com/JingMatrix/Vector/actions/workflows/core.yml?query=event%3Apush+branch%3Amaster+is%3Acompleted)
 [![Crowdin](https://img.shields.io/badge/Localization-Crowdin-blueviolet?logo=Crowdin)](https://crowdin.com/project/lsposed_jingmatrix)
 [![Download](https://img.shields.io/github/v/release/JingMatrix/Vector?color=orange&logoColor=orange&label=Download&logo=DocuSign)](https://github.com/JingMatrix/Vector/releases/latest)
